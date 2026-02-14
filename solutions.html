@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google Analytics — Replace GA_MEASUREMENT_ID with your actual ID (e.g. G-XXXXXXXXXX) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'GA_MEASUREMENT_ID');
+</script>
+
+<!-- SEO Meta -->
+<meta name="description" content="See how we build custom tools for busy parents, landlords, freelancers, fitness enthusiasts, side hustlers, and more. Every solution is designed from scratch for a specific life.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://yourdomain.com/solutions">
+
+<!-- Open Graph / Social Sharing -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Solutions — Tailor AI">
+<meta property="og:description" content="Custom software for property managers, freelancers, busy parents, fitness enthusiasts, and anyone with a unique problem to solve.">
+<meta property="og:url" content="https://yourdomain.com/solutions">
+<meta property="og:site_name" content="Tailor AI">
+<meta property="og:image" content="https://yourdomain.com/og-image.png">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Solutions — Tailor AI">
+<meta name="twitter:description" content="Custom software for property managers, freelancers, busy parents, fitness enthusiasts, and anyone with a unique problem to solve.">
+<meta name="twitter:image" content="https://yourdomain.com/og-image.png">
+
+<title>Solutions — Tailor AI | Real Software for Real People</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ========== TAILOR AI — SHARED DESIGN SYSTEM ========== */
+
+:root {
+  --ink: #0a0a0c;
+  --cream: #f5f0e8;
+  --warm: #e8e0d4;
+  --accent: #c45d3e;
+  --accent-light: #e8764f;
+  --sage: #6b7c6e;
+  --slate: #3a3d4a;
+  --ghost: rgba(10,10,12,0.06);
+  --glass: rgba(245,240,232,0.85);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 50;
+}
+
+/* ========== NAV ========== */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 1.25rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(20px);
+  background: var(--glass);
+  border-bottom: 1px solid rgba(10,10,12,0.06);
+  transition: all 0.4s ease;
+}
+
+.logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.6rem;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.logo span { color: var(--accent); }
+
+.nav-links { display: flex; gap: 2.5rem; align-items: center; }
+.nav-links a {
+  text-decoration: none;
+  color: var(--slate);
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--accent); }
+.nav-links a.active { color: var(--accent); }
+
+.nav-cta {
+  background: var(--ink) !important;
+  color: var(--cream) !important;
+  padding: 0.65rem 1.6rem !important;
+  border-radius: 100px !important;
+  font-size: 0.85rem !important;
+  transition: background 0.3s !important;
+}
+.nav-cta:hover { background: var(--accent) !important; }
+
+/* ========== SHARED ELEMENTS ========== */
+section { padding: 7rem 3rem; }
+
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--sage);
+  margin-bottom: 1.2rem;
+}
+
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  max-width: 680px;
+}
+
+.section-subtitle {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--slate);
+  max-width: 600px;
+  margin-top: 1.2rem;
+  font-weight: 300;
+}
+
+.container { max-width: 1300px; margin: 0 auto; }
+
+/* ========== PAGE HERO (inner pages) ========== */
+.page-hero {
+  min-height: 50vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 10rem 3rem 5rem;
+  position: relative;
+}
+
+.page-hero::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 60vw;
+  height: 60vw;
+  max-width: 800px;
+  max-height: 800px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 40%, rgba(196,93,62,0.07), rgba(107,124,110,0.04) 60%, transparent 80%);
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+.page-hero .section-label {
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.2s;
+}
+
+.page-hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2.8rem, 5.5vw, 5rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  max-width: 800px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.4s;
+}
+.page-hero h1 em { font-style: italic; color: var(--accent); }
+
+.page-hero .section-subtitle {
+  max-width: 560px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.6s;
+}
+
+.page-hero-divider {
+  width: 60px;
+  height: 2px;
+  background: var(--accent);
+  margin-top: 2.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.7s;
+}
+
+/* ========== BUTTONS ========== */
+.btn-primary {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  padding: 1rem 2.4rem;
+  border: none;
+  border-radius: 100px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.35s ease;
+  text-decoration: none;
+}
+.btn-primary:hover { background: var(--accent-light); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(196,93,62,0.25); }
+
+.btn-outline {
+  display: inline-block;
+  background: transparent;
+  color: var(--ink);
+  padding: 1rem 2.4rem;
+  border: 1.5px solid rgba(10,10,12,0.2);
+  border-radius: 100px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.35s ease;
+  text-decoration: none;
+}
+.btn-outline:hover { border-color: var(--ink); background: var(--ink); color: var(--cream); }
+
+.btn-primary-dark {
+  display: inline-block;
+  background: var(--cream);
+  color: var(--ink);
+  padding: 1rem 2.4rem;
+  border: none;
+  border-radius: 100px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.35s ease;
+  text-decoration: none;
+}
+.btn-primary-dark:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 12px 40px rgba(245,240,232,0.2); }
+
+/* ========== CTA BAND ========== */
+.cta-band {
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: 32px;
+  margin: 2rem 1.5rem 0;
+  padding: 5rem 4rem;
+  text-align: center;
+}
+.cta-band .section-label { color: rgba(245,240,232,0.4); }
+.cta-band .section-title { color: var(--cream); margin: 0 auto; }
+.cta-band .section-subtitle { color: rgba(245,240,232,0.55); margin-left: auto; margin-right: auto; }
+.cta-band-actions { margin-top: 2.5rem; display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+
+/* ========== FOOTER ========== */
+footer {
+  border-top: 1px solid rgba(10,10,12,0.08);
+  padding: 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1300px;
+  margin: 3rem auto 0;
+}
+
+.footer-left {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.3rem;
+}
+.footer-left span { color: var(--accent); }
+
+.footer-right {
+  font-size: 0.82rem;
+  color: var(--slate);
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.footer-right a {
+  color: var(--slate);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.footer-right a:hover { color: var(--accent); }
+
+/* ========== ANIMATIONS ========== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scaleX(1); }
+  50% { opacity: 0.5; transform: scaleX(0.7); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links a:not(.nav-cta) { display: none; }
+  section { padding: 5rem 1.5rem; }
+  .page-hero { padding: 8rem 1.5rem 3.5rem; min-height: 40vh; }
+  .cta-band { margin: 1rem 0.75rem 0; padding: 3.5rem 1.5rem; border-radius: 24px; }
+  footer { flex-direction: column; gap: 1.5rem; text-align: center; padding: 2rem 1.5rem; }
+  .footer-right { justify-content: center; }
+}
+
+
+  /* ========== SOLUTION CARDS ========== */
+  .solutions-grid {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+
+  .solution-card {
+    background: var(--warm);
+    border-radius: 24px;
+    padding: 2.8rem;
+    border: 1px solid transparent;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .solution-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 60px rgba(10,10,12,0.07);
+    border-color: rgba(196,93,62,0.15);
+  }
+
+  .solution-emoji {
+    font-size: 2.5rem;
+    margin-bottom: 1.2rem;
+    display: block;
+  }
+
+  .solution-persona {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+
+  .solution-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .solution-card > p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--slate);
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+
+  .solution-features {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid rgba(10,10,12,0.07);
+  }
+
+  .solution-feature {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    font-size: 0.88rem;
+    color: var(--slate);
+    font-weight: 400;
+  }
+
+  .solution-check {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: rgba(196,93,62,0.1);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    flex-shrink: 0;
+    font-weight: 700;
+  }
+
+  /* ========== FEATURED SOLUTION (full width) ========== */
+  .solution-featured {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 4rem;
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 28px;
+    padding: 4rem;
+    align-items: center;
+  }
+  .solution-featured:hover {
+    border-color: transparent;
+    box-shadow: 0 32px 80px rgba(10,10,12,0.2);
+  }
+
+  .solution-featured .solution-persona { color: var(--accent-light); }
+  .solution-featured h3 { color: var(--cream); font-size: 1.8rem; }
+  .solution-featured > div > p { color: rgba(245,240,232,0.6); }
+  .solution-featured .solution-features { border-top-color: rgba(245,240,232,0.1); }
+  .solution-featured .solution-feature { color: rgba(245,240,232,0.7); }
+  .solution-featured .solution-check { background: rgba(196,93,62,0.2); }
+
+  .solution-quote-area {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .solution-quote {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    line-height: 1.4;
+    color: rgba(245,240,232,0.85);
+  }
+  .solution-quote::before { content: '"'; color: var(--accent); }
+  .solution-quote::after { content: '"'; color: var(--accent); }
+
+  .solution-attribution {
+    font-size: 0.85rem;
+    color: rgba(245,240,232,0.4);
+    font-weight: 300;
+  }
+
+  .solution-mockup {
+    background: rgba(245,240,232,0.04);
+    border: 1px solid rgba(245,240,232,0.08);
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .mockup-header {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .mockup-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(245,240,232,0.15);
+  }
+  .mockup-dot.active { background: var(--accent); }
+
+  .mockup-bar {
+    height: 10px;
+    border-radius: 5px;
+    background: rgba(245,240,232,0.06);
+  }
+  .mockup-bar.accent { background: rgba(196,93,62,0.25); }
+  .mockup-bar.short { width: 50%; }
+  .mockup-bar.med { width: 75%; }
+
+  /* ========== INDUSTRIES ========== */
+  .industries {
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .industries-flex {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 2.5rem;
+  }
+
+  .industry-tag {
+    padding: 0.7rem 1.5rem;
+    border: 1.5px solid rgba(10,10,12,0.12);
+    border-radius: 100px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--slate);
+    transition: all 0.3s ease;
+    cursor: default;
+  }
+  .industry-tag:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(196,93,62,0.04);
+  }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 1024px) {
+    .solutions-grid { grid-template-columns: 1fr; }
+    .solution-featured { grid-template-columns: 1fr; gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="logo">tailor<span>.</span>ai</a>
+  <div class="nav-links">
+    <a href="/services">Services</a>
+    <a href="/process">Process</a>
+    <a href="/solutions" class="active">Solutions</a>
+    <a href="/why-us">Why Us</a>
+    <a href="/get-started" class="nav-cta">Get Started</a>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <p class="section-label">Real Solutions</p>
+  <h1>Built for people <em>like you</em></h1>
+  <p class="section-subtitle">Every project starts with a real problem. Here are some of the kinds of people we help — and the custom tools we build for them.</p>
+  <div class="page-hero-divider"></div>
+</section>
+
+<section>
+  <div class="solutions-grid" data-stagger>
+
+    <!-- FEATURED -->
+    <div class="solution-card solution-featured reveal">
+      <div>
+        <span class="solution-emoji">🏘️</span>
+        <p class="solution-persona">The Property Manager</p>
+        <h3>A custom portal for managing rental properties end-to-end</h3>
+        <p>For the landlord juggling five rental units across two states — tracking rent payments, maintenance requests, lease expirations, and tax documents shouldn't require three different apps and a spreadsheet.</p>
+        <div class="solution-features">
+          <div class="solution-feature"><div class="solution-check">✓</div> Tenant dashboard with payment history</div>
+          <div class="solution-feature"><div class="solution-check">✓</div> Maintenance request system with photo uploads</div>
+          <div class="solution-feature"><div class="solution-check">✓</div> Lease tracking with automated renewal alerts</div>
+          <div class="solution-feature"><div class="solution-check">✓</div> Income/expense reports for tax season</div>
+        </div>
+      </div>
+      <div class="solution-quote-area">
+        <div class="solution-mockup">
+          <div class="mockup-header">
+            <div class="mockup-dot active"></div>
+            <div class="mockup-dot"></div>
+            <div class="mockup-dot"></div>
+          </div>
+          <div class="mockup-bar"></div>
+          <div class="mockup-bar med"></div>
+          <div class="mockup-bar accent short"></div>
+          <div class="mockup-bar"></div>
+          <div class="mockup-bar short"></div>
+          <div class="mockup-bar accent med"></div>
+        </div>
+        <p class="solution-quote">I used to spend hours every month reconciling rent payments across apps. Now it's all in one place — built exactly how I think about my properties.</p>
+        <p class="solution-attribution">— The kind of feedback we build for</p>
+      </div>
+    </div>
+
+    <div class="solution-card reveal">
+      <span class="solution-emoji">🎯</span>
+      <p class="solution-persona">The Busy Parent</p>
+      <h3>A unified family command center</h3>
+      <p>Meal planning, school schedules, chore assignments, grocery lists, medical appointments, and extracurricular activities — all synced across the family and automated where possible.</p>
+      <div class="solution-features">
+        <div class="solution-feature"><div class="solution-check">✓</div> Shared family calendar with color-coding</div>
+        <div class="solution-feature"><div class="solution-check">✓</div> Automated grocery list from meal plans</div>
+        <div class="solution-feature"><div class="solution-check">✓</div> Rotating chore assignments and tracking</div>
+        <div class="solution-feature"><div class="solution-check">✓</div> Quick-glance daily family briefing</div>
+      </div>
+    </div>
+
+    <div class="solution-card reveal">
+      <span class="solution-emoji">💼</span>
+      <p class="solution-persona">The Freelancer</p>
+      <h3>All-in-one client management dashboard</h3>
+      <p>Stop switching between invoicing apps, time trackers, project tools, and spreadsheets. One clean interface that handles everything from proposal to payment.</p>
+      <div class="solution-features">
+        <div class="solution-feature"><div class="solution-check">✓</div> Client CRM with project status tracking</div>
+        <div class="solution-feature"><div class="solution-check">✓</div> Built-in time tracking and invoicing</div>
+        <div class="solution-feature"><div class="solution-check">✓</div> Quarterly tax estimate calculations</div>
+        <div class="solution-feature"><div class="solution-check">✓</div> Revenue analytics and goal tracking</div>
+      </div>
+    </div>
+
+    <div class="solution-card reveal">
+      <span class="solution-emoji">🏋️</span>
+      <p class="solution-persona">The Fitness Enthusiast</p>
+      <h3>Personalized training and nutrition log</h3>
+      <p>A training companion that knows your program, tracks progressive overload, logs nutrition macros, and visualizes body composition trends over time.</p>
+      <div class="solution-features">
+        <div class="solution-feature"><div class="solution-check">✓</div> Custom workout programming and logging</div>
+        <div class="solution-feature"><div class="solution-check">✓</div> Progressive overload tracking and alerts</div>
+        <div class="solution-feature"><div class="solution-check">✓</div> Nutrition macro tracking with meal presets</div>
+        <div class="solution-feature"><div class="solution-check">✓</div> Visual progress charts and trends</div>
+      </div>
+    </div>
+
+    <div class="solution-card reveal">
+      <span class="solution-emoji">🌱</span>
+      <p class="solution-persona">The Side Hustler</p>
+      <h3>Micro-business operations toolkit</h3>
+      <p>For the Etsy seller, reseller, or small-batch maker who needs to track inventory, sales, shipping, expenses, and profit margins across multiple platforms.</p>
+      <div class="solution-features">
+        <div class="solution-feature"><div class="solution-check">✓</div> Multi-platform inventory sync</div>
+        <div class="solution-feature"><div class="solution-check">✓</div> Automated cost-of-goods and margin calc</div>
+        <div class="solution-feature"><div class="solution-check">✓</div> Shipping label integration</div>
+        <div class="solution-feature"><div class="solution-check">✓</div> Monthly P&L and tax prep reports</div>
+      </div>
+    </div>
+
+    <div class="solution-card reveal">
+      <span class="solution-emoji">📚</span>
+      <p class="solution-persona">The Lifelong Learner</p>
+      <h3>Personal knowledge management system</h3>
+      <p>A second brain that organizes notes, creates spaced-repetition flashcards, manages reading lists, and connects ideas across domains.</p>
+      <div class="solution-features">
+        <div class="solution-feature"><div class="solution-check">✓</div> Smart note-taking with AI tagging</div>
+        <div class="solution-feature"><div class="solution-check">✓</div> Spaced repetition flashcard engine</div>
+        <div class="solution-feature"><div class="solution-check">✓</div> Reading list with progress tracking</div>
+        <div class="solution-feature"><div class="solution-check">✓</div> Knowledge graph for idea connections</div>
+      </div>
+    </div>
+
+    <div class="solution-card reveal">
+      <span class="solution-emoji">💰</span>
+      <p class="solution-persona">The Financial Planner</p>
+      <h3>Custom personal finance dashboard</h3>
+      <p>A unified view of your complete financial picture — accounts, investments, budgets, debt payoff progress, and long-term goals in a single, personalized interface.</p>
+      <div class="solution-features">
+        <div class="solution-feature"><div class="solution-check">✓</div> Net worth tracking across accounts</div>
+        <div class="solution-feature"><div class="solution-check">✓</div> Custom budget categories and rules</div>
+        <div class="solution-feature"><div class="solution-check">✓</div> Investment portfolio visualization</div>
+        <div class="solution-feature"><div class="solution-check">✓</div> Goal progress and projection charts</div>
+      </div>
+    </div>
+
+    <div class="solution-card reveal">
+      <span class="solution-emoji">🐾</span>
+      <p class="solution-persona">The Pet Parent</p>
+      <h3>Multi-pet care management hub</h3>
+      <p>Track vet appointments, medications, feeding schedules, grooming reminders, and health records for all your furry family members in one place.</p>
+      <div class="solution-features">
+        <div class="solution-feature"><div class="solution-check">✓</div> Per-pet health and medication records</div>
+        <div class="solution-feature"><div class="solution-check">✓</div> Vet appointment scheduling and reminders</div>
+        <div class="solution-feature"><div class="solution-check">✓</div> Feeding and walking schedule tracker</div>
+        <div class="solution-feature"><div class="solution-check">✓</div> Expense tracking per pet</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section>
+  <div class="industries reveal">
+    <p class="section-label">And Many More</p>
+    <h2 class="section-title">We build for every kind of life and work</h2>
+    <div class="industries-flex">
+      <span class="industry-tag">Real Estate</span>
+      <span class="industry-tag">Personal Finance</span>
+      <span class="industry-tag">Health &amp; Fitness</span>
+      <span class="industry-tag">Family Management</span>
+      <span class="industry-tag">Freelancing</span>
+      <span class="industry-tag">E-Commerce</span>
+      <span class="industry-tag">Education</span>
+      <span class="industry-tag">Creative Projects</span>
+      <span class="industry-tag">Travel Planning</span>
+      <span class="industry-tag">Home Renovation</span>
+      <span class="industry-tag">Event Planning</span>
+      <span class="industry-tag">Pet Care</span>
+      <span class="industry-tag">Gardening</span>
+      <span class="industry-tag">Collections</span>
+      <span class="industry-tag">Meal Prep</span>
+      <span class="industry-tag">Volunteering</span>
+      <span class="industry-tag">Hobbies</span>
+      <span class="industry-tag">Anything Else</span>
+    </div>
+  </div>
+</section>
+
+<div class="cta-band reveal">
+  <p class="section-label">Your Turn</p>
+  <h2 class="section-title">Don't see your exact use case?</h2>
+  <p class="section-subtitle">That's the whole point — we build for your unique situation. Tell us what you need and we'll make it happen.</p>
+  <div class="cta-band-actions">
+    <a href="/get-started" class="btn-primary-dark">Describe Your Idea</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-left">tailor<span>.</span>ai</div>
+  <div class="footer-right">
+    <a href="/services">Services</a>
+    <a href="/process">Process</a>
+    <a href="/solutions">Solutions</a>
+    <a href="/why-us">Why Us</a>
+    <a href="/get-started">Get Started</a>
+    <span>© 2026 Tailor AI</span>
+  </div>
+</footer>
+
+<script>
+// ========== TAILOR AI — SHARED JS ==========
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Reveal animations
+  const revealElements = document.querySelectorAll('.reveal');
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
+
+    revealElements.forEach(el => observer.observe(el));
+
+    // Fallback
+    setTimeout(() => {
+      revealElements.forEach(el => {
+        if (!el.classList.contains('visible')) el.classList.add('visible');
+      });
+    }, 2500);
+  } else {
+    revealElements.forEach(el => el.classList.add('visible'));
+  }
+
+  // Staggered reveal for grids
+  document.querySelectorAll('[data-stagger]').forEach(container => {
+    const cards = container.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          cards.forEach((card, i) => {
+            setTimeout(() => card.classList.add('visible'), i * 120);
+          });
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05 });
+    obs.observe(container);
+  });
+
+  // Nav scroll shadow
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 50) {
+      nav.style.boxShadow = '0 4px 30px rgba(10,10,12,0.06)';
+    } else {
+      nav.style.boxShadow = 'none';
+    }
+  });
+});
+</script>
+</body>
+</html>

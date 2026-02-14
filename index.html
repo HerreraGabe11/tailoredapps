@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google Analytics — Replace GA_MEASUREMENT_ID with your actual ID (e.g. G-XXXXXXXXXX) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'GA_MEASUREMENT_ID');
+</script>
+
+<!-- SEO Meta -->
+<meta name="description" content="We use AI to design, build, and deliver personal software tools crafted entirely around how you live, work, and think. Custom apps, dashboards, and automation — no templates, no compromises.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://yourdomain.com/">
+
+<!-- Open Graph / Social Sharing -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tailor AI — Custom Software, Built Around You">
+<meta property="og:description" content="AI-powered custom software for personal finance, property management, scheduling, and more. Built for your life, not the other way around.">
+<meta property="og:url" content="https://yourdomain.com/">
+<meta property="og:site_name" content="Tailor AI">
+<meta property="og:image" content="https://yourdomain.com/og-image.png">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tailor AI — Custom Software, Built Around You">
+<meta name="twitter:description" content="AI-powered custom software for personal finance, property management, scheduling, and more. Built for your life, not the other way around.">
+<meta name="twitter:image" content="https://yourdomain.com/og-image.png">
+
+<title>Tailor AI — Custom Software, Built Around Your Life</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ========== TAILOR AI — SHARED DESIGN SYSTEM ========== */
+
+:root {
+  --ink: #0a0a0c;
+  --cream: #f5f0e8;
+  --warm: #e8e0d4;
+  --accent: #c45d3e;
+  --accent-light: #e8764f;
+  --sage: #6b7c6e;
+  --slate: #3a3d4a;
+  --ghost: rgba(10,10,12,0.06);
+  --glass: rgba(245,240,232,0.85);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 50;
+}
+
+/* ========== NAV ========== */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 1.25rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(20px);
+  background: var(--glass);
+  border-bottom: 1px solid rgba(10,10,12,0.06);
+  transition: all 0.4s ease;
+}
+
+.logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.6rem;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.logo span { color: var(--accent); }
+
+.nav-links { display: flex; gap: 2.5rem; align-items: center; }
+.nav-links a {
+  text-decoration: none;
+  color: var(--slate);
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--accent); }
+.nav-links a.active { color: var(--accent); }
+
+.nav-cta {
+  background: var(--ink) !important;
+  color: var(--cream) !important;
+  padding: 0.65rem 1.6rem !important;
+  border-radius: 100px !important;
+  font-size: 0.85rem !important;
+  transition: background 0.3s !important;
+}
+.nav-cta:hover { background: var(--accent) !important; }
+
+/* ========== SHARED ELEMENTS ========== */
+section { padding: 7rem 3rem; }
+
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--sage);
+  margin-bottom: 1.2rem;
+}
+
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  max-width: 680px;
+}
+
+.section-subtitle {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--slate);
+  max-width: 600px;
+  margin-top: 1.2rem;
+  font-weight: 300;
+}
+
+.container { max-width: 1300px; margin: 0 auto; }
+
+/* ========== PAGE HERO (inner pages) ========== */
+.page-hero {
+  min-height: 50vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 10rem 3rem 5rem;
+  position: relative;
+}
+
+.page-hero::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 60vw;
+  height: 60vw;
+  max-width: 800px;
+  max-height: 800px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 40%, rgba(196,93,62,0.07), rgba(107,124,110,0.04) 60%, transparent 80%);
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+.page-hero .section-label {
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.2s;
+}
+
+.page-hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2.8rem, 5.5vw, 5rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  max-width: 800px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.4s;
+}
+.page-hero h1 em { font-style: italic; color: var(--accent); }
+
+.page-hero .section-subtitle {
+  max-width: 560px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.6s;
+}
+
+.page-hero-divider {
+  width: 60px;
+  height: 2px;
+  background: var(--accent);
+  margin-top: 2.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.7s;
+}
+
+/* ========== BUTTONS ========== */
+.btn-primary {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  padding: 1rem 2.4rem;
+  border: none;
+  border-radius: 100px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.35s ease;
+  text-decoration: none;
+}
+.btn-primary:hover { background: var(--accent-light); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(196,93,62,0.25); }
+
+.btn-outline {
+  display: inline-block;
+  background: transparent;
+  color: var(--ink);
+  padding: 1rem 2.4rem;
+  border: 1.5px solid rgba(10,10,12,0.2);
+  border-radius: 100px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.35s ease;
+  text-decoration: none;
+}
+.btn-outline:hover { border-color: var(--ink); background: var(--ink); color: var(--cream); }
+
+.btn-primary-dark {
+  display: inline-block;
+  background: var(--cream);
+  color: var(--ink);
+  padding: 1rem 2.4rem;
+  border: none;
+  border-radius: 100px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.35s ease;
+  text-decoration: none;
+}
+.btn-primary-dark:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 12px 40px rgba(245,240,232,0.2); }
+
+/* ========== CTA BAND ========== */
+.cta-band {
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: 32px;
+  margin: 2rem 1.5rem 0;
+  padding: 5rem 4rem;
+  text-align: center;
+}
+.cta-band .section-label { color: rgba(245,240,232,0.4); }
+.cta-band .section-title { color: var(--cream); margin: 0 auto; }
+.cta-band .section-subtitle { color: rgba(245,240,232,0.55); margin-left: auto; margin-right: auto; }
+.cta-band-actions { margin-top: 2.5rem; display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+
+/* ========== FOOTER ========== */
+footer {
+  border-top: 1px solid rgba(10,10,12,0.08);
+  padding: 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1300px;
+  margin: 3rem auto 0;
+}
+
+.footer-left {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.3rem;
+}
+.footer-left span { color: var(--accent); }
+
+.footer-right {
+  font-size: 0.82rem;
+  color: var(--slate);
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.footer-right a {
+  color: var(--slate);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.footer-right a:hover { color: var(--accent); }
+
+/* ========== ANIMATIONS ========== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scaleX(1); }
+  50% { opacity: 0.5; transform: scaleX(0.7); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links a:not(.nav-cta) { display: none; }
+  section { padding: 5rem 1.5rem; }
+  .page-hero { padding: 8rem 1.5rem 3.5rem; min-height: 40vh; }
+  .cta-band { margin: 1rem 0.75rem 0; padding: 3.5rem 1.5rem; border-radius: 24px; }
+  footer { flex-direction: column; gap: 1.5rem; text-align: center; padding: 2rem 1.5rem; }
+  .footer-right { justify-content: center; }
+}
+
+
+  /* ========== HERO ========== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 3rem 4rem;
+    position: relative;
+  }
+
+  .hero-bg-shape {
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 70vw;
+    height: 70vw;
+    max-width: 900px;
+    max-height: 900px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 40%, rgba(196,93,62,0.08), rgba(107,124,110,0.05) 60%, transparent 80%);
+    filter: blur(60px);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    max-width: 900px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.4s;
+  }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+
+  .hero-sub {
+    font-size: 1.2rem;
+    line-height: 1.7;
+    color: var(--slate);
+    max-width: 560px;
+    margin-top: 2rem;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.6s;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.8s;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--slate);
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 1s;
+  }
+  .scroll-line {
+    width: 40px;
+    height: 1.5px;
+    background: var(--accent);
+    animation: pulse 2s ease infinite;
+  }
+
+  /* ========== ABOUT ========== */
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .about-text p {
+    font-size: 1.08rem;
+    line-height: 1.8;
+    color: var(--slate);
+    margin-top: 1.5rem;
+    font-weight: 300;
+  }
+
+  .about-visual {
+    position: relative;
+    height: 480px;
+    border-radius: 24px;
+    background: linear-gradient(145deg, var(--ink) 0%, #1a1c24 100%);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .about-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 80%, rgba(196,93,62,0.3) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(107,124,110,0.3) 0%, transparent 50%);
+  }
+
+  .orbit-ring {
+    position: absolute;
+    border: 1px solid rgba(245,240,232,0.08);
+    border-radius: 50%;
+    animation: spin 20s linear infinite;
+  }
+  .orbit-ring:nth-child(1) { width: 200px; height: 200px; }
+  .orbit-ring:nth-child(2) { width: 320px; height: 320px; animation-duration: 30s; animation-direction: reverse; }
+  .orbit-ring:nth-child(3) { width: 420px; height: 420px; animation-duration: 40s; }
+
+  .orbit-dot {
+    position: absolute;
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(196,93,62,0.6);
+  }
+  .orbit-ring:nth-child(1) .orbit-dot { top: 0; left: 50%; transform: translate(-50%, -50%); }
+  .orbit-ring:nth-child(2) .orbit-dot { bottom: 0; right: 0; transform: translate(50%, 50%); }
+  .orbit-ring:nth-child(3) .orbit-dot { top: 50%; left: 0; transform: translate(-50%, -50%); }
+
+  .center-icon {
+    position: relative;
+    z-index: 2;
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.5rem;
+    color: var(--cream);
+    width: 80px; height: 80px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(245,240,232,0.05);
+    border: 1px solid rgba(245,240,232,0.1);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+  }
+
+  /* ========== HIGHLIGHTS ========== */
+  .highlights {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding-top: 0;
+  }
+
+  .highlight-card {
+    background: var(--warm);
+    border-radius: 20px;
+    padding: 2.5rem;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    border: 1px solid transparent;
+  }
+  .highlight-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(10,10,12,0.06);
+    border-color: rgba(196,93,62,0.15);
+  }
+
+  .highlight-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .highlight-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.25rem;
+    margin-bottom: 0.6rem;
+  }
+  .highlight-card p {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--slate);
+    font-weight: 300;
+  }
+
+  .highlight-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 1.2rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+    transition: gap 0.3s;
+  }
+  .highlight-link:hover { gap: 0.7rem; }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 1024px) {
+    .about { grid-template-columns: 1fr; gap: 3rem; }
+    .about-visual { height: 360px; }
+    .highlights { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 768px) {
+    .hero { padding: 7rem 1.5rem 4rem; }
+    .hero-actions { flex-direction: column; }
+    .btn-primary, .btn-outline { text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="logo">tailor<span>.</span>ai</a>
+  <div class="nav-links">
+    <a href="/services">Services</a>
+    <a href="/process">Process</a>
+    <a href="/solutions">Solutions</a>
+    <a href="/why-us">Why Us</a>
+    <a href="/get-started" class="nav-cta">Get Started</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg-shape"></div>
+  <p class="hero-tag">AI-Powered Custom Software</p>
+  <h1>Software that fits <em>your</em> life — not the other way around</h1>
+  <p class="hero-sub">We use cutting-edge AI to design, build, and deliver personal software tools crafted entirely around how you live, work, and think. No templates. No compromises.</p>
+  <div class="hero-actions">
+    <a href="/get-started" class="btn-primary">Start Your Project</a>
+    <a href="/services" class="btn-outline">Explore Services</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll to explore
+  </div>
+</section>
+
+<section>
+  <div class="about">
+    <div class="about-text reveal">
+      <p class="section-label">Our Philosophy</p>
+      <h2 class="section-title">Every person's life is unique. Their tools should be too.</h2>
+      <p>Off-the-shelf apps force you into someone else's workflow. We believe your tools should adapt to you — your habits, your priorities, your way of thinking. By combining AI-powered development with deep personal consultation, we create software that feels like it was always meant to exist in your life.</p>
+      <p>From a solo professional who needs a smarter dashboard, to a family managing properties across multiple states — we build what generic software never could.</p>
+    </div>
+    <div class="about-visual reveal">
+      <div class="orbit-ring"><div class="orbit-dot"></div></div>
+      <div class="orbit-ring"><div class="orbit-dot"></div></div>
+      <div class="orbit-ring"><div class="orbit-dot"></div></div>
+      <div class="center-icon">✦</div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top: 0;">
+  <div class="highlights" data-stagger>
+    <div class="highlight-card reveal">
+      <div class="highlight-icon">⚡</div>
+      <h3>AI-Accelerated Builds</h3>
+      <p>What once took months now takes days. We leverage the latest AI tools to prototype, iterate, and deliver your custom software at unprecedented speed.</p>
+      <a href="/process" class="highlight-link">See our process →</a>
+    </div>
+    <div class="highlight-card reveal">
+      <div class="highlight-icon">🎯</div>
+      <h3>Built for Your Life</h3>
+      <p>Finance trackers, property tools, schedule systems, dashboards — each one designed from scratch around your specific needs, habits, and goals.</p>
+      <a href="/services" class="highlight-link">Explore services →</a>
+    </div>
+    <div class="highlight-card reveal">
+      <div class="highlight-icon">🤝</div>
+      <h3>You Own Everything</h3>
+      <p>No subscriptions. No vendor lock-in. Your code and your data are yours — forever. We build it, hand it off, and support you as long as you need.</p>
+      <a href="/why-us" class="highlight-link">Why choose us →</a>
+    </div>
+  </div>
+</section>
+
+<div class="cta-band reveal">
+  <p class="section-label">Ready?</p>
+  <h2 class="section-title">Let's build something that's truly yours</h2>
+  <p class="section-subtitle">Tell us about the tool you wish existed. We'll make it real — faster and more affordably than you'd expect.</p>
+  <div class="cta-band-actions">
+    <a href="/get-started" class="btn-primary-dark">Book a Free Consultation</a>
+    <a href="/solutions" class="btn-outline" style="color: var(--cream); border-color: rgba(245,240,232,0.25);">See Solutions</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-left">tailor<span>.</span>ai</div>
+  <div class="footer-right">
+    <a href="/services">Services</a>
+    <a href="/process">Process</a>
+    <a href="/solutions">Solutions</a>
+    <a href="/why-us">Why Us</a>
+    <a href="/get-started">Get Started</a>
+    <span>© 2026 Tailor AI</span>
+  </div>
+</footer>
+
+<script>
+// ========== TAILOR AI — SHARED JS ==========
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Reveal animations
+  const revealElements = document.querySelectorAll('.reveal');
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
+
+    revealElements.forEach(el => observer.observe(el));
+
+    // Fallback
+    setTimeout(() => {
+      revealElements.forEach(el => {
+        if (!el.classList.contains('visible')) el.classList.add('visible');
+      });
+    }, 2500);
+  } else {
+    revealElements.forEach(el => el.classList.add('visible'));
+  }
+
+  // Staggered reveal for grids
+  document.querySelectorAll('[data-stagger]').forEach(container => {
+    const cards = container.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          cards.forEach((card, i) => {
+            setTimeout(() => card.classList.add('visible'), i * 120);
+          });
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05 });
+    obs.observe(container);
+  });
+
+  // Nav scroll shadow
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 50) {
+      nav.style.boxShadow = '0 4px 30px rgba(10,10,12,0.06)';
+    } else {
+      nav.style.boxShadow = 'none';
+    }
+  });
+});
+</script>
+</body>
+</html>

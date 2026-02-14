@@ -1,0 +1,7 @@
+# robots.txt — Tailor AI
+# Replace "yourdomain.com" with your actual domain
+
+User-agent: *
+Allow: /
+
+Sitemap: https://yourdomain.com/sitemap.xml

@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google Analytics — Replace GA_MEASUREMENT_ID with your actual ID (e.g. G-XXXXXXXXXX) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'GA_MEASUREMENT_ID');
+</script>
+
+<!-- SEO Meta -->
+<meta name="description" content="Discovery call, rapid prototyping, AI-accelerated development, and full delivery with support. See how we turn your idea into custom software in days, not months.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://yourdomain.com/process">
+
+<!-- Open Graph / Social Sharing -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="How It Works — Tailor AI">
+<meta property="og:description" content="From a 30-minute discovery call to a fully deployed custom tool — our AI-accelerated process delivers production-quality software faster than you thought possible.">
+<meta property="og:url" content="https://yourdomain.com/process">
+<meta property="og:site_name" content="Tailor AI">
+<meta property="og:image" content="https://yourdomain.com/og-image.png">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How It Works — Tailor AI">
+<meta name="twitter:description" content="From a 30-minute discovery call to a fully deployed custom tool — our AI-accelerated process delivers production-quality software faster than you thought possible.">
+<meta name="twitter:image" content="https://yourdomain.com/og-image.png">
+
+<title>Our Process — Tailor AI | From Idea to Your Hands in 4 Steps</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ========== TAILOR AI — SHARED DESIGN SYSTEM ========== */
+
+:root {
+  --ink: #0a0a0c;
+  --cream: #f5f0e8;
+  --warm: #e8e0d4;
+  --accent: #c45d3e;
+  --accent-light: #e8764f;
+  --sage: #6b7c6e;
+  --slate: #3a3d4a;
+  --ghost: rgba(10,10,12,0.06);
+  --glass: rgba(245,240,232,0.85);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 50;
+}
+
+/* ========== NAV ========== */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 1.25rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(20px);
+  background: var(--glass);
+  border-bottom: 1px solid rgba(10,10,12,0.06);
+  transition: all 0.4s ease;
+}
+
+.logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.6rem;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.logo span { color: var(--accent); }
+
+.nav-links { display: flex; gap: 2.5rem; align-items: center; }
+.nav-links a {
+  text-decoration: none;
+  color: var(--slate);
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--accent); }
+.nav-links a.active { color: var(--accent); }
+
+.nav-cta {
+  background: var(--ink) !important;
+  color: var(--cream) !important;
+  padding: 0.65rem 1.6rem !important;
+  border-radius: 100px !important;
+  font-size: 0.85rem !important;
+  transition: background 0.3s !important;
+}
+.nav-cta:hover { background: var(--accent) !important; }
+
+/* ========== SHARED ELEMENTS ========== */
+section { padding: 7rem 3rem; }
+
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--sage);
+  margin-bottom: 1.2rem;
+}
+
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  max-width: 680px;
+}
+
+.section-subtitle {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--slate);
+  max-width: 600px;
+  margin-top: 1.2rem;
+  font-weight: 300;
+}
+
+.container { max-width: 1300px; margin: 0 auto; }
+
+/* ========== PAGE HERO (inner pages) ========== */
+.page-hero {
+  min-height: 50vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 10rem 3rem 5rem;
+  position: relative;
+}
+
+.page-hero::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 60vw;
+  height: 60vw;
+  max-width: 800px;
+  max-height: 800px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 40%, rgba(196,93,62,0.07), rgba(107,124,110,0.04) 60%, transparent 80%);
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+.page-hero .section-label {
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.2s;
+}
+
+.page-hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2.8rem, 5.5vw, 5rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  max-width: 800px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.4s;
+}
+.page-hero h1 em { font-style: italic; color: var(--accent); }
+
+.page-hero .section-subtitle {
+  max-width: 560px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.6s;
+}
+
+.page-hero-divider {
+  width: 60px;
+  height: 2px;
+  background: var(--accent);
+  margin-top: 2.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.7s;
+}
+
+/* ========== BUTTONS ========== */
+.btn-primary {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  padding: 1rem 2.4rem;
+  border: none;
+  border-radius: 100px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.35s ease;
+  text-decoration: none;
+}
+.btn-primary:hover { background: var(--accent-light); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(196,93,62,0.25); }
+
+.btn-outline {
+  display: inline-block;
+  background: transparent;
+  color: var(--ink);
+  padding: 1rem 2.4rem;
+  border: 1.5px solid rgba(10,10,12,0.2);
+  border-radius: 100px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.35s ease;
+  text-decoration: none;
+}
+.btn-outline:hover { border-color: var(--ink); background: var(--ink); color: var(--cream); }
+
+.btn-primary-dark {
+  display: inline-block;
+  background: var(--cream);
+  color: var(--ink);
+  padding: 1rem 2.4rem;
+  border: none;
+  border-radius: 100px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.35s ease;
+  text-decoration: none;
+}
+.btn-primary-dark:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 12px 40px rgba(245,240,232,0.2); }
+
+/* ========== CTA BAND ========== */
+.cta-band {
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: 32px;
+  margin: 2rem 1.5rem 0;
+  padding: 5rem 4rem;
+  text-align: center;
+}
+.cta-band .section-label { color: rgba(245,240,232,0.4); }
+.cta-band .section-title { color: var(--cream); margin: 0 auto; }
+.cta-band .section-subtitle { color: rgba(245,240,232,0.55); margin-left: auto; margin-right: auto; }
+.cta-band-actions { margin-top: 2.5rem; display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+
+/* ========== FOOTER ========== */
+footer {
+  border-top: 1px solid rgba(10,10,12,0.08);
+  padding: 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1300px;
+  margin: 3rem auto 0;
+}
+
+.footer-left {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.3rem;
+}
+.footer-left span { color: var(--accent); }
+
+.footer-right {
+  font-size: 0.82rem;
+  color: var(--slate);
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.footer-right a {
+  color: var(--slate);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.footer-right a:hover { color: var(--accent); }
+
+/* ========== ANIMATIONS ========== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scaleX(1); }
+  50% { opacity: 0.5; transform: scaleX(0.7); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links a:not(.nav-cta) { display: none; }
+  section { padding: 5rem 1.5rem; }
+  .page-hero { padding: 8rem 1.5rem 3.5rem; min-height: 40vh; }
+  .cta-band { margin: 1rem 0.75rem 0; padding: 3.5rem 1.5rem; border-radius: 24px; }
+  footer { flex-direction: column; gap: 1.5rem; text-align: center; padding: 2rem 1.5rem; }
+  .footer-right { justify-content: center; }
+}
+
+
+  /* ========== TIMELINE ========== */
+  .timeline {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    padding-left: 80px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 35px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent), var(--sage), var(--accent));
+    opacity: 0.3;
+  }
+
+  .timeline-step {
+    position: relative;
+    margin-bottom: 5rem;
+    padding: 3rem;
+    background: var(--warm);
+    border-radius: 24px;
+    border: 1px solid transparent;
+    transition: all 0.4s ease;
+  }
+  .timeline-step:last-child { margin-bottom: 0; }
+  .timeline-step:hover {
+    border-color: rgba(196,93,62,0.12);
+    box-shadow: 0 16px 48px rgba(10,10,12,0.06);
+    transform: translateX(4px);
+  }
+
+  .timeline-num {
+    position: absolute;
+    left: -80px;
+    top: 3rem;
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--cream);
+    border: 2px solid var(--warm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    color: var(--accent);
+    z-index: 2;
+    transition: all 0.35s ease;
+  }
+  .timeline-step:hover .timeline-num {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    transform: scale(1.15);
+  }
+
+  .step-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+
+  .timeline-step h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+  }
+
+  .timeline-step > p {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--slate);
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+
+  .step-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .step-detail {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    font-size: 0.9rem;
+    color: var(--slate);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  .step-detail-dot {
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+
+  .step-duration {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sage);
+    margin-top: 1.5rem;
+    padding: 0.45rem 1rem;
+    background: rgba(10,10,12,0.03);
+    border-radius: 100px;
+  }
+
+  /* ========== PROMISE BAR ========== */
+  .promise-bar {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .promise-item {
+    text-align: center;
+    padding: 2.5rem 2rem;
+    background: var(--ink);
+    border-radius: 20px;
+    color: var(--cream);
+  }
+
+  .promise-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.8rem;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .promise-item h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+
+  .promise-item p {
+    font-size: 0.82rem;
+    color: rgba(245,240,232,0.5);
+    font-weight: 300;
+  }
+
+  /* ========== FAQ-STYLE ========== */
+  .faq-section {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .faq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .faq-item h4 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .faq-item p {
+    font-size: 0.92rem;
+    color: var(--slate);
+    font-weight: 300;
+    line-height: 1.65;
+  }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 768px) {
+    .timeline { padding-left: 0; }
+    .timeline::before { display: none; }
+    .timeline-num { display: none; }
+    .step-details { grid-template-columns: 1fr; }
+    .promise-bar { grid-template-columns: 1fr; }
+    .faq-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="logo">tailor<span>.</span>ai</a>
+  <div class="nav-links">
+    <a href="/services">Services</a>
+    <a href="/process" class="active">Process</a>
+    <a href="/solutions">Solutions</a>
+    <a href="/why-us">Why Us</a>
+    <a href="/get-started" class="nav-cta">Get Started</a>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <p class="section-label">How It Works</p>
+  <h1>From idea to <em>your hands</em> in four steps</h1>
+  <p class="section-subtitle">Our AI-accelerated process means you get production-quality software faster than you ever thought possible. No bureaucracy, no bloated timelines.</p>
+  <div class="page-hero-divider"></div>
+</section>
+
+<!-- PROMISE BAR -->
+<section style="padding-top: 0;">
+  <div class="promise-bar" data-stagger>
+    <div class="promise-item reveal">
+      <div class="promise-num">10×</div>
+      <h4>Faster Than Traditional</h4>
+      <p>AI tools accelerate every stage</p>
+    </div>
+    <div class="promise-item reveal">
+      <div class="promise-num">100%</div>
+      <h4>Custom to You</h4>
+      <p>Zero templates, zero compromises</p>
+    </div>
+    <div class="promise-item reveal">
+      <div class="promise-num">∞</div>
+      <h4>Revisions Until Perfect</h4>
+      <p>We iterate until you love it</p>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section>
+  <div class="timeline">
+
+    <div class="timeline-step reveal">
+      <div class="timeline-num">1</div>
+      <p class="step-tag">Getting to Know You</p>
+      <h3>Discovery Call</h3>
+      <p>We start with a friendly, no-jargon conversation about your life, your workflows, and the pain points you'd love to solve. This is about understanding you — not selling you on features.</p>
+      <div class="step-details">
+        <div class="step-detail">
+          <div class="step-detail-dot"></div>
+          <span>Walk us through your typical day or workflow</span>
+        </div>
+        <div class="step-detail">
+          <div class="step-detail-dot"></div>
+          <span>Identify the friction points and manual tasks</span>
+        </div>
+        <div class="step-detail">
+          <div class="step-detail-dot"></div>
+          <span>Explore what "perfect" would look like for you</span>
+        </div>
+        <div class="step-detail">
+          <div class="step-detail-dot"></div>
+          <span>Discuss budget range and timeline expectations</span>
+        </div>
+      </div>
+      <div class="step-duration">⏱ Typically 30–60 minutes · Free</div>
+    </div>
+
+    <div class="timeline-step reveal">
+      <div class="timeline-num">2</div>
+      <p class="step-tag">Visualizing Your Solution</p>
+      <h3>Design &amp; Prototype</h3>
+      <p>Using AI-powered design tools, we rapidly create interactive prototypes that let you see and feel your solution before we write a single line of production code. You'll be able to click through, give feedback, and shape the direction.</p>
+      <div class="step-details">
+        <div class="step-detail">
+          <div class="step-detail-dot"></div>
+          <span>AI-generated wireframes and user flows</span>
+        </div>
+        <div class="step-detail">
+          <div class="step-detail-dot"></div>
+          <span>Interactive clickable prototypes</span>
+        </div>
+        <div class="step-detail">
+          <div class="step-detail-dot"></div>
+          <span>Visual design direction and branding</span>
+        </div>
+        <div class="step-detail">
+          <div class="step-detail-dot"></div>
+          <span>Feedback rounds until the design feels right</span>
+        </div>
+      </div>
+      <div class="step-duration">⏱ 2–5 days depending on complexity</div>
+    </div>
+
+    <div class="timeline-step reveal">
+      <div class="timeline-num">3</div>
+      <p class="step-tag">Bringing It to Life</p>
+      <h3>Build &amp; Refine</h3>
+      <p>With the design locked in, we build your software using modern, production-grade technology — accelerated by AI at every step. Throughout development, you'll receive updates and have the chance to test and refine.</p>
+      <div class="step-details">
+        <div class="step-detail">
+          <div class="step-detail-dot"></div>
+          <span>AI-assisted code generation and testing</span>
+        </div>
+        <div class="step-detail">
+          <div class="step-detail-dot"></div>
+          <span>Regular progress demos and check-ins</span>
+        </div>
+        <div class="step-detail">
+          <div class="step-detail-dot"></div>
+          <span>Performance optimization and security</span>
+        </div>
+        <div class="step-detail">
+          <div class="step-detail-dot"></div>
+          <span>Unlimited refinements until you're satisfied</span>
+        </div>
+      </div>
+      <div class="step-duration">⏱ 1–4 weeks depending on scope</div>
+    </div>
+
+    <div class="timeline-step reveal">
+      <div class="timeline-num">4</div>
+      <p class="step-tag">In Your Hands</p>
+      <h3>Deliver &amp; Support</h3>
+      <p>Your finished software is deployed, documented, and handed off to you — along with full ownership of the code and data. We provide onboarding to make sure you're comfortable, and ongoing support for anything you need.</p>
+      <div class="step-details">
+        <div class="step-detail">
+          <div class="step-detail-dot"></div>
+          <span>Full deployment to your hosting of choice</span>
+        </div>
+        <div class="step-detail">
+          <div class="step-detail-dot"></div>
+          <span>Documentation and onboarding walkthrough</span>
+        </div>
+        <div class="step-detail">
+          <div class="step-detail-dot"></div>
+          <span>30-day included support after delivery</span>
+        </div>
+        <div class="step-detail">
+          <div class="step-detail-dot"></div>
+          <span>Optional ongoing maintenance packages</span>
+        </div>
+      </div>
+      <div class="step-duration">⏱ Ongoing partnership available</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- COMMON QUESTIONS -->
+<section>
+  <div class="faq-section reveal">
+    <p class="section-label">Common Questions</p>
+    <h2 class="section-title">What people usually ask us</h2>
+
+    <div class="faq-grid">
+      <div class="faq-item">
+        <h4>How long does a typical project take?</h4>
+        <p>Simple tools can be ready in under a week. More complex platforms typically take 2–6 weeks. We'll give you a clear timeline during the discovery call.</p>
+      </div>
+      <div class="faq-item">
+        <h4>What if I'm not technical?</h4>
+        <p>That's perfectly fine — most of our clients aren't. We handle all the technology. You just describe what you need in plain language.</p>
+      </div>
+      <div class="faq-item">
+        <h4>How much does it cost?</h4>
+        <p>Every project is scoped individually. AI-accelerated development means our prices are significantly lower than traditional agencies. We'll quote after your free discovery call.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Do I really own the code?</h4>
+        <p>Yes, 100%. You get the full source code, all assets, and all data. No subscriptions, no dependencies on us. It's yours forever.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-band reveal">
+  <p class="section-label">Step One</p>
+  <h2 class="section-title">Ready to start your discovery call?</h2>
+  <p class="section-subtitle">It's free, zero-pressure, and takes about 30 minutes. Tell us what you need and we'll map out how to build it.</p>
+  <div class="cta-band-actions">
+    <a href="/get-started" class="btn-primary-dark">Book Your Free Call</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-left">tailor<span>.</span>ai</div>
+  <div class="footer-right">
+    <a href="/services">Services</a>
+    <a href="/process">Process</a>
+    <a href="/solutions">Solutions</a>
+    <a href="/why-us">Why Us</a>
+    <a href="/get-started">Get Started</a>
+    <span>© 2026 Tailor AI</span>
+  </div>
+</footer>
+
+<script>
+// ========== TAILOR AI — SHARED JS ==========
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Reveal animations
+  const revealElements = document.querySelectorAll('.reveal');
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
+
+    revealElements.forEach(el => observer.observe(el));
+
+    // Fallback
+    setTimeout(() => {
+      revealElements.forEach(el => {
+        if (!el.classList.contains('visible')) el.classList.add('visible');
+      });
+    }, 2500);
+  } else {
+    revealElements.forEach(el => el.classList.add('visible'));
+  }
+
+  // Staggered reveal for grids
+  document.querySelectorAll('[data-stagger]').forEach(container => {
+    const cards = container.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          cards.forEach((card, i) => {
+            setTimeout(() => card.classList.add('visible'), i * 120);
+          });
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05 });
+    obs.observe(container);
+  });
+
+  // Nav scroll shadow
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 50) {
+      nav.style.boxShadow = '0 4px 30px rgba(10,10,12,0.06)';
+    } else {
+      nav.style.boxShadow = 'none';
+    }
+  });
+});
+</script>
+</body>
+</html>
